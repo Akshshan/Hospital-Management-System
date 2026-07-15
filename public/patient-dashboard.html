@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Dashboard - HEBE Hospital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="nav-left">HEBE Hospital</div>
+
+    <div class="nav-center">
+        <span id="welcomeName"></span>
+    </div>
+
+    <div class="nav-right">
+        <button onclick="logout()">Logout</button>
+    </div>
+</nav>
+
+<!-- ================= DASHBOARD ================= -->
+<div class="dashboard">
+
+    <h1 class="welcome">My Appointments</h1>
+
+    <div class="feature-card" style="max-width:500px;">
+
+        <ul id="myAppointmentsList"></ul>
+
+        <hr>
+
+        <h4>Book a New Appointment</h4>
+
+        <select id="doctorSelect"></select>
+        <input type="date" id="apptDate">
+
+        <button onclick="bookMyAppointment()">Book Appointment</button>
+
+        <p id="bookMsg" style="margin-top:10px;"></p>
+
+    </div>
+
+</div>
+
+<footer>
+© 2026 AKSHITHA S | Chennai, India | support@hebehospital.com
+</footer>
+
+<script src="patient-dashboard.js"></script>
+
+</body>
+</html>

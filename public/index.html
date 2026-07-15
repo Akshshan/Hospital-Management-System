@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HEBE Hospital System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="nav-left">HEBE Hospital</div>
+
+    <div class="nav-center">
+    <span>Dashboard</span>
+    <span onclick="openModal('patientModal')">Patients</span>
+    <span id="doctorsNavItem" onclick="openModal('doctorModal')">Doctors</span>
+    <span onclick="openModal('apptModal')">Appointments</span>
+    <span id="staffNavItem" onclick="openModal('staffModal')" style="display:none;">Manage Staff</span>
+</div>
+
+    <div class="nav-right">
+        <div class="profile-wrapper">
+            <button id="profileBtn">Profile ▾</button>
+
+            <div id="profileBox" class="profile-box">
+                <p><b>Name:</b> <span id="profileName"></span></p>
+                <p><b>ID:</b> <span id="profileId"></span></p>
+                <p><b>Role:</b> <span id="profileRole"></span></p>
+                <hr>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= DASHBOARD ================= -->
+<div class="dashboard">
+
+    <h1 class="welcome">Welcome to HEBE Management Portal</h1>
+
+    <!-- ===== STATS SECTION ===== -->
+    <div class="stats-row">
+
+        <div class="stat-card">
+            <h2 id="patientCount" class="counter">0</h2>
+            <p>Patients</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="doctorCount" class="counter">0</h2>
+            <p>Doctors</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="apptCount" class="counter">0</h2>
+            <p>Appointments</p>
+        </div>
+
+        <div class="stat-card">
+    <h2 id="staffCount" class="counter">0</h2>
+    <p>Staff</p>
+</div>
+
+    </div>
+
+    <!-- ===== FEATURE CARDS ===== -->
+    <div class="feature-grid">
+
+        <div class="feature-card" onclick="openModal('patientModal')">
+            <h3>Manage Patients</h3>
+            <p>Add, update and delete patient records.</p>
+        </div>
+
+        <div class="feature-card" id="doctorsFeatureCard" onclick="openModal('doctorModal')">
+    <h3>Manage Doctors</h3>
+    <p>Maintain doctor profiles and specialization data.</p>
+</div>
+
+        <div class="feature-card" onclick="openModal('apptModal')">
+            <h3>Appointments</h3>
+            <p>Schedule and manage hospital visits efficiently.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+© 2026 AKSHITHA S | Chennai, India | support@hebehospital.com
+</footer>
+
+
+<!-- ================= PATIENT MODAL ================= -->
+<div id="patientModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('patientModal')">&times;</span>
+
+        <h3>Patients List</h3>
+        <ul id="patientList"></ul>
+
+        <hr>
+
+        <h4>Add / Modify Patient</h4>
+
+        <input id="name" placeholder="Name">
+        <input id="age" placeholder="Age">
+        <input id="disease" placeholder="Disease">
+
+        <div style="display:flex; gap:10px;">
+            <button id="patientBtn" onclick="addPatient()">Submit</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ================= DOCTOR MODAL ================= -->
+<div id="doctorModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('doctorModal')">&times;</span>
+
+        <h3>Doctors List</h3>
+        <p style="font-size:13px; color:#777;">Click a doctor to edit their details. New doctors are added via Manage Staff.</p>
+        <ul id="doctorList"></ul>
+
+        <hr id="doctorEditDivider" style="display:none;">
+
+        <h4 id="doctorEditHeading" style="display:none;">Edit Doctor</h4>
+
+        <input id="docName" placeholder="Name" style="display:none;">
+        <input id="specialization" placeholder="Specialization" style="display:none;">
+
+        <div style="display:flex; gap:10px;">
+            <button id="doctorBtn" style="display:none;">Update</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ================= APPOINTMENT MODAL ================= -->
+<div id="apptModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('apptModal')">&times;</span>
+
+        <h3>Appointments List</h3>
+        <ul id="appointmentList"></ul>
+
+        <hr>
+
+        <h4>Book Appointment</h4>
+
+        <select id="patientSelect"></select>
+        <select id="doctorSelect"></select>
+        <input type="date" id="apptDate">
+
+        <div style="display:flex; gap:10px;">
+            <button id="apptBtn" onclick="bookAppointment()">Submit</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= STAFF MODAL (Admin Only) ================= -->
+<div id="staffModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('staffModal')">&times;</span>
+
+        <h3>Staff Accounts</h3>
+        <ul id="staffList"></ul>
+
+        <hr>
+
+        <h4>Add New Staff</h4>
+
+<input id="staffName" placeholder="Full Name">
+<input id="staffUsername" placeholder="Username">
+<input id="staffPassword" placeholder="Password" type="password">
+
+<select id="staffRole" onchange="toggleSpecializationField()">
+    <option value="" disabled selected>-- Select Role --</option>
+    <option value="receptionist">Receptionist</option>
+    <option value="doctor">Doctor</option>
+</select>
+
+<input id="staffSpecialization" placeholder="Specialization (doctors only)" style="display:none;">
+
+        <div style="display:flex; gap:10px;">
+            <button onclick="addStaff()">Add Staff</button>
+        </div>
+
+        <p id="staffMsg" style="margin-top:10px;"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

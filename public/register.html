@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Registration - HEBE Hospital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div style="position:fixed; top:0; left:0; width:100%; padding:18px 40px; background:white; box-shadow:0 2px 10px rgba(0,0,0,.05); font-weight:700; font-size:20px; color:#1a237e; box-sizing:border-box;">
+    HEBE Hospital
+</div>
+
+<div style="display:flex; justify-content:center; align-items:center; min-height:100vh; padding-top:60px; box-sizing:border-box;">
+
+    <div style="width:400px; padding:35px; background:white; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,.15); text-align:center;">
+
+        <h2 style="font-size:20px; color:#1a237e; margin-bottom:5px;">Patient Registration</h2>
+        <p style="color:#777; margin-bottom:20px; font-size:14px;">Create your account</p>
+
+        <input id="regName" placeholder="Full Name">
+        <input id="regAge" placeholder="Age" type="number">
+        <input id="regDisease" placeholder="Reason for visit (optional)">
+        <input id="regUsername" placeholder="Choose a username">
+
+        <div style="position:relative;">
+            <input id="regPassword" placeholder="Choose a password" type="password" style="padding-right:40px;">
+            <span onclick="toggleRegPassword()" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer; font-size:16px;">👁️</span>
+        </div>
+
+        <button onclick="registerPatient()" style="width:100%; margin-top:15px;">Register</button>
+
+        <p id="regMessage" style="margin-top:10px; color:red;"></p>
+
+        <p style="margin-top:15px; font-size:14px;">
+            Already have an account? <a href="login.html">Login here</a>
+        </p>
+
+        <p style="margin-top:8px; font-size:14px;">
+            Staff or Doctor? <a href="login.html">Login here</a>
+        </p>
+
+    </div>
+
+</div>
+
+<footer style="position:fixed; bottom:0; width:100%;">
+© 2026 AKSHITHA S | Chennai, India | support@hebehospital.com
+</footer>
+
+<script src="register.js"></script>
+
+</body>
+</html>
