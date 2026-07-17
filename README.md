@@ -4,6 +4,13 @@ A full-stack **Hospital Management System** built using **Node.js, Express.js, M
 
 ---
 
+## 🌐 Live Demo
+
+🔗 **Live Application:**  
+https://hospital-management-system-l7zs.onrender.com
+
+---
+
 ## 🚀 Features
 
 ### 👤 Patient
@@ -48,7 +55,11 @@ A full-stack **Hospital Management System** built using **Node.js, Express.js, M
 - Express.js
 
 ### Database
-- MySQL
+- MySQL (Railway)
+
+### Deployment
+- Backend & Frontend: Render
+- Database: Railway
 
 ### Authentication
 - bcrypt
@@ -57,20 +68,27 @@ A full-stack **Hospital Management System** built using **Node.js, Express.js, M
 
 ## 📂 Project Structure
 
-```
+```text
 HEBE-Hospital-Management-System/
 │
 ├── public/
-│   ├── css/
-│   ├── js/
-│   └── images/
+│   ├── doctor-dashboard.html
+│   ├── doctor-dashboard.js
+│   ├── index.html
+│   ├── login.html
+│   ├── login.js
+│   ├── patient-dashboard.html
+│   ├── patient-dashboard.js
+│   ├── register.html
+│   ├── register.js
+│   ├── script.js
+│   └── style.css
 │
-├── routes/
-├── views/
-├── db.js
 ├── db.example.js
-├── server.js
+├── db.js
 ├── package.json
+├── package-lock.json
+├── server.js
 └── README.md
 ```
 
@@ -81,8 +99,8 @@ HEBE-Hospital-Management-System/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-cd YOUR-REPOSITORY
+git clone https://github.com/Akshshan/Hospital-Management-System.git
+cd Hospital-Management-System
 ```
 
 ---
@@ -95,9 +113,9 @@ npm install
 
 ---
 
-### 3. Create the database
+### 3. Create a MySQL database
 
-Create a MySQL database named:
+Create a database named:
 
 ```sql
 hospital
@@ -105,7 +123,7 @@ hospital
 
 ---
 
-### 4. Run the SQL schema
+### 4. Run the SQL Schema
 
 ```sql
 CREATE TABLE users (
@@ -143,25 +161,17 @@ CREATE TABLE appointments (
 
 ---
 
-### 5. Configure the database
+### 5. Configure Environment Variables
 
-Copy the example configuration file:
+Create a `.env` file:
 
-```bash
-cp db.example.js db.js
-```
-
-Update `db.js` with your MySQL credentials.
-
-Example:
-
-```javascript
-module.exports = {
-    host: "localhost",
-    user: "root",
-    password: "YOUR_PASSWORD",
-    database: "hospital"
-};
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=hospital
+DB_PORT=3306
+PORT=3000
 ```
 
 ---
@@ -176,8 +186,6 @@ npm start
 
 ### 7. Open the application
 
-Visit:
-
 ```
 http://localhost:3000
 ```
@@ -188,7 +196,7 @@ http://localhost:3000
 
 | Role | Permissions |
 |------|-------------|
-| Admin | Manage Doctor and Receptionist accounts |
+| Admin | Manage doctors and receptionist accounts |
 | Receptionist | Manage patients and appointments |
 | Doctor | View assigned appointments |
 | Patient | Register, login, and book appointments |
@@ -197,10 +205,10 @@ http://localhost:3000
 
 ## 🔐 Authentication
 
-- Password hashing using **bcrypt**
+- Secure password hashing using **bcrypt**
 - Role-based authorization
-- Secure login system
-- Separate login tabs for different user roles
+- Separate login flows for Patient, Doctor, and Staff
+- Session-based access using browser storage
 
 ---
 
@@ -209,19 +217,20 @@ http://localhost:3000
 You can add screenshots of:
 
 - Home Page
+- Patient Registration
 - Login Page
 - Patient Dashboard
 - Doctor Dashboard
 - Receptionist Dashboard
 - Admin Dashboard
-- Appointment Booking Page
+- Appointment Management
 
 ---
 
 ## 🌟 Future Enhancements
 
 - Email notifications
-- Online payment integration
+- Online appointment reminders
 - Medical records management
 - Prescription management
 - Search and filter functionality
@@ -234,8 +243,6 @@ You can add screenshots of:
 ## 👩‍💻 Author
 
 **Akshitha S**
-
-Computer Science Engineering Student
 
 ---
 
