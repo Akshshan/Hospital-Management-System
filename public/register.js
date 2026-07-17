@@ -14,7 +14,7 @@ async function registerPatient() {
     }
 
     try {
-        const response = await fetch("http://localhost:3000/registerPatient", {
+        const response = await fetch("/registerPatient", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, age, disease, username, password })
