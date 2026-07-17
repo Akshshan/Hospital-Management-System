@@ -1,14 +1,3 @@
-// Prevent logged-in user from coming back to login page
-if(localStorage.getItem("loggedIn")==="true"){
-    if(localStorage.getItem("staffRole") === "patient"){
-        window.location.href="/patient-dashboard.html";
-    } else if(localStorage.getItem("staffRole") === "doctor"){
-        window.location.href="/doctor-dashboard.html";
-    } else {
-        window.location.href="/index.html";
-    }
-}
-
 let selectedRole = "patient";
 
 function selectRole(role){
